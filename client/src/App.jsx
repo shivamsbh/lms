@@ -15,14 +15,19 @@ import { ToastContainer } from 'react-toastify'
 import Player from './pages/student/Player'
 import MyEnrollments from './pages/student/MyEnrollments'
 import Loading from './components/student/Loading'
+import { AppContext } from './context/AppContext'
 
 const App = () => {
 
   const isEducatorRoute = useMatch('/educator/*');
+  const { isDarkMode } = useContext(AppContext);
 
   return (
-    <div className="text-default min-h-screen bg-white">
-      <ToastContainer />
+    <div className={`text-default min-h-screen transition-colors duration-300 ${isDarkMode ? 'bg-gray-900 text-white' : 'bg-white text-gray-900'}`}>
+      <ToastContainer 
+        theme={isDarkMode ? 'dark' : 'light'}
+        toastClassName={`${isDarkMode ? 'bg-gray-800 text-white' : 'bg-white text-gray-900'}`}
+      />
       {/* Render Student Navbar only if not on educator routes */}
       {!isEducatorRoute && <Navbar />}
       <Routes>

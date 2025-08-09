@@ -21,6 +21,11 @@ export const AppContextProvider = (props) => {
     const [allCourses, setAllCourses] = useState([])
     const [userData, setUserData] = useState(null)
     const [enrolledCourses, setEnrolledCourses] = useState([])
+    const [isDarkMode, setIsDarkMode] = useState(() => {
+        // Get theme from localStorage or default to false (light mode)
+        const savedTheme = localStorage.getItem('darkMode')
+        return savedTheme ? JSON.parse(savedTheme) : false
+    })
 
     // Fetch All Courses
     const fetchAllCourses = async () => {
@@ -132,10 +137,28 @@ export const AppContextProvider = (props) => {
         return totalLectures;
     }
 
+    // Toggle Dark Mode
+    const toggleDarkMode = () => {
+        setIsDarkMode(prevMode => {
+            const newMode = !prevMode
+            localStorage.setItem('darkMode', JSON.stringify(newMode))
+            return newMode
+        })
+    }
+
 
     useEffect(() => {
         fetchAllCourses()
     }, [])
+
+    // Apply dark mode class to document
+    useEffect(() => {
+        if (isDarkMode) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    }, [isDarkMode])
 
     // Fetch User's Data if User is Logged In
     useEffect(() => {
@@ -153,7 +176,8 @@ export const AppContextProvider = (props) => {
         enrolledCourses, fetchUserEnrolledCourses,
         calculateChapterTime, calculateCourseDuration,
         calculateRating, calculateNoOfLectures,
-        isEducator,setIsEducator
+        isEducator, setIsEducator,
+        isDarkMode, toggleDarkMode
     }
 
     return (
